@@ -288,7 +288,71 @@ a { color: inherit; }
   gap: 16px;
 }
 
-/* ---------- Skills & Projects ---------- */
+/* ---------- Featured Project ---------- */
+.project-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px 32px;
+}
+
+.project-feature__icon {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #fdecec;
+  border: 1px solid #f9d2d2;
+  color: #ff0000;
+}
+
+.project-feature__icon svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+}
+
+.project-feature__content h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.project-feature__content p {
+  max-width: 60ch;
+}
+
+.project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat__value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.stat__label {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- Skills ---------- */
 .skills {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -363,6 +427,16 @@ a { color: inherit; }
 
   .hero__title .sep { display: none; }
   .hero__title { display: flex; flex-direction: column; }
+
+  .project-feature {
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px 24px;
+  }
+
+  .project-stats {
+    gap: 24px;
+  }
 
   .contact .btn { flex: 1 1 100%; }
 }
