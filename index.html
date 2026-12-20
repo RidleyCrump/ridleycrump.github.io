@@ -27,7 +27,6 @@
     "@type": "Person",
     "name": "Ridley Crump",
     "url": "https://ridleycrump.github.io/",
-    "image": "https://ridleycrump.github.io/photo.jpg",
     "jobTitle": "Business Information Systems Student",
     "affiliation": {
       "@type": "CollegeOrUniversity",
@@ -40,7 +39,7 @@
   }
   </script>
 
-  <!-- Favicon: inline SVG with the initials "RC" (no extra file needed) -->
+  <!-- Favicon: inline SVG with the initials "RC" -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d73f09'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3ERC%3C/text%3E%3C/svg%3E">
 
   <!-- Inter font -->
@@ -48,12 +47,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- ============================================================
-       NAVIGATION (sticky). Links scroll to the section ids below.
+       NAVIGATION
        ============================================================ -->
   <header class="nav">
     <div class="container nav__inner">
@@ -61,7 +61,6 @@
       <nav class="nav__links" aria-label="Main">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
         <a class="btn btn--small" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
@@ -75,50 +74,40 @@
          ============================================================ -->
     <section class="hero">
       <div class="container hero__inner">
-        <div class="avatar" aria-hidden="false">
-          <span class="avatar__initials" aria-hidden="true">RC</span>
-          <img src="photo.jpg" alt="Headshot of Ridley Crump" width="160" height="160"
-               onerror="this.remove()">
-        </div>
-
-        <div class="hero__text">
-          <h1>Ridley Crump</h1>
-          <p class="hero__title">B.S. in Business Information Systems <span class="sep">|</span> Oregon State University</p>
-          <p class="hero__tagline">I'm interested in the space where business strategy meets technology, and in using data and well-built systems to help organizations make better decisions.</p>
-          <div class="hero__actions">
-            <a class="btn" href="#contact">Get in touch</a>
-            <a class="btn btn--ghost" href="resume.pdf" target="_blank" rel="noopener">View Resume</a>
-          </div>
+        <h1>Ridley Crump</h1>
+        <p class="hero__eyebrow">B.S. in Business Information Systems <span class="sep">|</span> Oregon State University</p>
+        <p class="hero__tagline">I'm interested in the space where business strategy meets technology, and in using data and well built systems to help organizations make better decisions.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn btn--ghost" href="resume.pdf" target="_blank" rel="noopener">View Resume</a>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         ABOUT + INVOLVEMENT
+         ABOUT
          ============================================================ -->
     <section id="about" class="section">
       <div class="container">
         <h2 class="section__title">About</h2>
 
-        <div class="about">
-          <div class="about__text">
-            <p>I'm studying Business Information Systems at Oregon State University. I chose BIS because I like understanding how an organization works and then finding the right technology to make it work better.</p>
-            <p>Right now I'm building my foundation in analytics and systems thinking while getting involved on campus. I'm looking for internships and conversations with people working in FinTech, data, and technology consulting.</p>
-          </div>
+        <div class="about__intro">
+          <p>I'm studying Business Information Systems at Oregon State University. I chose BIS because I like understanding how an organization works and then finding the right technology to make it work better.</p>
+          <p>Right now I'm building my foundation in analytics and systems thinking while getting involved on campus. I'm looking for internships and conversations with people working in FinTech, data, and technology consulting.</p>
+        </div>
 
-          <div class="about__details">
-            <div class="card">
-              <h3>Academic interests</h3>
-              <p>Data analytics, systems thinking, and how technology solves real business problems.</p>
-            </div>
-            <div class="card">
-              <h3>Career goals</h3>
-              <p>Early-career roles at the intersection of FinTech and technology consulting—focusing on business analysis, data, and systems.</p>
-            </div>
-            <div class="card">
-              <h3>Clubs &amp; involvement</h3>
-              <p>Leadership Intern, Business Analytics Club at Oregon State University.</p>
-            </div>
+        <div class="about__grid">
+          <div class="card about-card">
+            <h3>Academic interests</h3>
+            <p>Data analytics, systems thinking, and how technology solves real business problems.</p>
+          </div>
+          <div class="card about-card">
+            <h3>Career goals</h3>
+            <p>Early career roles at the intersection of FinTech and technology consulting, focusing on business analysis, data, and systems.</p>
+          </div>
+          <div class="card about-card">
+            <h3>Clubs &amp; involvement</h3>
+            <p>Leadership Intern, Business Analytics Club at Oregon State University.</p>
           </div>
         </div>
       </div>
@@ -131,58 +120,76 @@
       <div class="container">
         <h2 class="section__title">Projects</h2>
 
-        <div class="project-feature card">
-          <div class="project-feature__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </div>
+        <div class="projects-stack" id="projects-stack">
+          <!-- Card 1: YouTube Channel -->
+          <article class="project-feature card project-card" id="project-card-1">
+            <div class="project-feature__top">
+              <div class="project-icon project-icon--youtube" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </div>
+              <span class="project-feature__badge project-feature__badge--youtube">YouTube Partner Program</span>
+            </div>
 
-          <div class="project-feature__content">
-            <h3>YouTube Channel Growth &amp; Analytics</h3>
-            <p>Built and grew a short-form digital media channel by analyzing retention curves, pacing, and audience performance data to guide content strategy.</p>
+            <h3>YouTube Channel</h3>
+            <p class="project-feature__desc">Accepted into the YouTube Partner Program after building a short form gaming channel. Used YouTube Studio data, retention curves, and competitor analysis from other creators to guide content strategy and grow the audience.</p>
 
             <div class="project-stats">
-              <div class="stat">
-                <span class="stat__value">35K+</span>
-                <span class="stat__label">Subscribers</span>
+              <div class="stat-box">
+                <span class="stat-box__value">35K+</span>
+                <span class="stat-box__label">Subscribers</span>
+                <span class="stat-box__sub">Organic audience reach</span>
               </div>
-              <div class="stat">
-                <span class="stat__value">100M+</span>
-                <span class="stat__label">Total Views</span>
+              <div class="stat-box">
+                <span class="stat-box__value">100M+</span>
+                <span class="stat-box__label">Total Views</span>
+                <span class="stat-box__sub">Lifetime engagement</span>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ============================================================
-         SKILLS
-         ============================================================ -->
-    <section id="skills" class="section">
-      <div class="container">
-        <h2 class="section__title">Skills</h2>
-
-        <div class="skills">
-          <div class="card">
-            <h3>Foundational skills</h3>
-            <ul class="tags">
-              <li>Excel</li>
-              <li>HTML &amp; CSS</li>
-              <li>Python</li>
-              <li>Business communication</li>
+            <ul class="tags project-feature__tags">
+              <li>Data Analytics</li>
+              <li>Retention Analysis</li>
+              <li>Content Strategy</li>
+              <li>Performance Tracking</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="card">
-            <h3>Currently exploring</h3>
-            <ul class="tags tags--learning">
-              <li>SQL</li>
-              <li>Data visualization</li>
-              <li>Systems analysis</li>
+          <!-- Card 2: Cuddle 911 -->
+          <article class="project-feature card project-card" id="project-card-2">
+            <div class="project-feature__top">
+              <div class="project-icon project-icon--cuddle" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <span class="project-feature__badge project-feature__badge--cuddle">Co-Founder, Nonprofit</span>
+            </div>
+
+            <h3>Cuddle 911</h3>
+            <p class="project-feature__desc">Co-founded a grant funded nonprofit providing care packages to children experiencing traumatic situations. Co-wrote a King County grant, managed funds for supplies, and partnered with the Redmond Police Department to establish a distribution process for officers.</p>
+
+            <div class="project-stats">
+              <div class="stat-box">
+                <span class="stat-box__value">$1,000</span>
+                <span class="stat-box__label">King County Grant</span>
+                <span class="stat-box__sub">Secured and managed</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__value">100+</span>
+                <span class="stat-box__label">Care Packages</span>
+                <span class="stat-box__sub">Assembled and distributed</span>
+              </div>
+            </div>
+
+            <ul class="tags project-feature__tags">
+              <li>Nonprofit Leadership</li>
+              <li>Grant Writing</li>
+              <li>Community Partnership</li>
+              <li>Operations</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -192,26 +199,28 @@
          ============================================================ -->
     <section id="contact" class="section">
       <div class="container">
-        <h2 class="section__title">Contact</h2>
-        <p class="section__lead">Whether you're a recruiter, a fellow student, or just want to connect, I'd love to hear from you.</p>
+        <div class="contact-card">
+          <h2 class="section__title">Contact</h2>
+          <p class="section__lead">Whether you're a recruiter, a fellow student, or just want to connect, I'd love to hear from you.</p>
 
-        <div class="contact">
-          <a class="btn btn--outline" href="https://www.linkedin.com/in/ridleycrump/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
+          <div class="contact">
+            <a class="btn btn--outline" href="https://www.linkedin.com/in/ridleycrump/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
 
-          <a class="btn btn--outline" href="https://github.com/RidleyCrump" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
-            GitHub
-          </a>
+            <a class="btn btn--outline" href="https://github.com/RidleyCrump" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+              GitHub
+            </a>
 
-          <button class="btn" type="button" id="copy-email">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
-            <span id="copy-email-label">Copy email</span>
-          </button>
+            <button class="btn" type="button" id="copy-email">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span id="copy-email-label">Copy email</span>
+            </button>
+          </div>
+          <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
@@ -220,7 +229,15 @@
     <div class="container">&copy; 2026 Ridley Crump</div>
   </footer>
 
+  <!-- Floating Back to Top Button -->
+  <button class="back-to-top" type="button" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
   <script>
+    // Copy Email button with spam-safe address assembly
     (function () {
       var user = 'crumpridley13';
       var domain = 'gmail.com';
@@ -238,29 +255,85 @@
 
       btn.addEventListener('click', function () {
         var email = user + '@' + domain;
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(email).then(
-            function () { done('Copied!'); },
-            function () { fallback(email); }
-          );
-        } else {
-          fallback(email);
-        }
-      });
-
-      function fallback(text) {
         var t = document.createElement('textarea');
-        t.value = text;
+        t.value = email;
         t.setAttribute('readonly', '');
         t.style.position = 'absolute';
         t.style.left = '-9999px';
         document.body.appendChild(t);
         t.select();
-        try { document.execCommand('copy'); done('Copied!'); }
-        catch (e) { done(text); }
+        try {
+          document.execCommand('copy');
+          done('Copied!');
+        } catch (e) {
+          done(email);
+        }
         document.body.removeChild(t);
-      }
+      });
     })();
-  </script>
-</body>
-</html>
+
+    // Fade-in Back to Top button on scroll
+    (function () {
+      var topBtn = document.getElementById('back-to-top');
+
+      function toggleBackToTop() {
+        if (window.scrollY > 300) {
+          topBtn.classList.add('is-visible');
+        } else {
+          topBtn.classList.remove('is-visible');
+        }
+      }
+
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+
+    // Scroll-reveal & sticky stacking transition for Projects
+    (function () {
+      var cards = document.querySelectorAll('.project-card');
+      var card1 = document.getElementById('project-card-1');
+      var card2 = document.getElementById('project-card-2');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var desktopStack = window.matchMedia('(min-width: 761px) and (min-height: 700px)');
+
+      if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+        cards.forEach(function (card) { card.classList.add('is-visible'); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        cards.forEach(function (card) { observer.observe(card); });
+      }
+
+      function updateStackEffect() {
+        if (!card1 || !card2) return;
+
+        if (reducedMotion.matches || !desktopStack.matches) {
+          card1.classList.remove('is-stacked');
+          card1.style.transform = '';
+          card1.style.opacity = '';
+          return;
+        }
+
+        var rect1 = card1.getBoundingClientRect();
+        var rect2 = card2.getBoundingClientRect();
+        var overlapRange = Math.max(rect1.height * 0.85, 1);
+        var distance = rect2.top - rect1.top;
+        var progress = Math.min(Math.max(1 - distance / overlapRange, 0), 1);
+
+        if (progress > 0.01) {
+          card1.classList.add('is-stacked');
+          var scale = 1 - progress * 0.04;
+          var opacity = 1 - progress * 0.45;
+          card1.style.transform = 'scale(' + scale.toFixed(4) + ')';
+          card1.style.opacity = opacity.toFixed(
