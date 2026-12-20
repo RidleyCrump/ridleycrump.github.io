@@ -258,15 +258,13 @@ a { color: inherit; }
 }
 
 .project-card {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  .project-card {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
   will-change: transform, opacity;
 }
 
-.project-card.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .project-card.is-stacked {
