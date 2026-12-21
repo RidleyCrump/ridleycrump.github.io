@@ -120,73 +120,71 @@
       <div class="container">
         <h2 class="section__title">Projects</h2>
 
-        <div class="projects-stack" id="projects-stack">
+        <div class="projects-grid">
           <!-- Card 1: YouTube Channel -->
-          <article class="project-feature card project-card" id="project-card-1">
-            <div class="project-feature__top">
-              <div class="project-icon project-icon--youtube" aria-hidden="true">
+          <article class="project-card">
+            <div class="project-card__top">
+              <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                 </svg>
               </div>
-              <span class="project-feature__badge project-feature__badge--youtube">YouTube Partner Program</span>
+              <span class="project-card__badge">YouTube Partner Program</span>
             </div>
 
             <h3>YouTube Channel</h3>
-            <p class="project-feature__desc">Accepted into the YouTube Partner Program after building a short form gaming channel. Used YouTube Studio data, retention curves, and competitor analysis from other creators to guide content strategy and grow the audience.</p>
+            <p class="project-card__desc">Built and scaled a short-form gaming channel into the YouTube Partner Program using YouTube Studio analytics, retention curves, and competitor benchmarking to guide content strategy.</p>
 
             <div class="project-stats">
               <div class="stat-box">
                 <span class="stat-box__value">35K+</span>
                 <span class="stat-box__label">Subscribers</span>
-                <span class="stat-box__sub">Organic audience reach</span>
+                <span class="stat-box__sub">Organic reach</span>
               </div>
               <div class="stat-box">
                 <span class="stat-box__value">100M+</span>
                 <span class="stat-box__label">Total Views</span>
-                <span class="stat-box__sub">Lifetime engagement</span>
+                <span class="stat-box__sub">Lifetime views</span>
               </div>
             </div>
 
-            <ul class="tags project-feature__tags">
+            <ul class="tags project-card__tags">
               <li>Data Analytics</li>
               <li>Retention Analysis</li>
               <li>Content Strategy</li>
-              <li>Performance Tracking</li>
             </ul>
           </article>
 
           <!-- Card 2: Cuddle 911 -->
-          <article class="project-feature card project-card" id="project-card-2">
-            <div class="project-feature__top">
-              <div class="project-icon project-icon--cuddle" aria-hidden="true">
+          <article class="project-card">
+            <div class="project-card__top">
+              <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>
               </div>
-              <span class="project-feature__badge project-feature__badge--cuddle">Co-Founder, Nonprofit</span>
+              <span class="project-card__badge">Co-Founder, Nonprofit</span>
             </div>
 
             <h3>Cuddle 911</h3>
-            <p class="project-feature__desc">Co-founded a grant funded nonprofit providing care packages to children experiencing traumatic situations. Co-wrote a King County grant, managed funds for supplies, and partnered with the Redmond Police Department to establish a distribution process for officers.</p>
+            <p class="project-card__desc">Co-founded a grant-funded nonprofit providing care packages to children in crisis. Co-wrote a King County grant, managed supply funds, and partnered with the Redmond Police Department on distribution.</p>
 
             <div class="project-stats">
               <div class="stat-box">
                 <span class="stat-box__value">$1,000</span>
-                <span class="stat-box__label">King County Grant</span>
-                <span class="stat-box__sub">Secured and managed</span>
+                <span class="stat-box__label">County Grant</span>
+                <span class="stat-box__sub">Secured &amp; managed</span>
               </div>
               <div class="stat-box">
                 <span class="stat-box__value">100+</span>
                 <span class="stat-box__label">Care Packages</span>
-                <span class="stat-box__sub">Assembled and distributed</span>
+                <span class="stat-box__sub">Distributed locally</span>
               </div>
             </div>
 
-            <ul class="tags project-feature__tags">
+            <ul class="tags project-card__tags">
               <li>Nonprofit Leadership</li>
               <li>Grant Writing</li>
-              <li>Community Partnership</li>
               <li>Operations</li>
             </ul>
           </article>
@@ -291,49 +289,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     })();
-
-    // Scroll-reveal & sticky stacking transition for Projects
-    (function () {
-      var cards = document.querySelectorAll('.project-card');
-      var card1 = document.getElementById('project-card-1');
-      var card2 = document.getElementById('project-card-2');
-      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      var desktopStack = window.matchMedia('(min-width: 761px) and (min-height: 700px)');
-
-      if (reducedMotion.matches || !('IntersectionObserver' in window)) {
-        cards.forEach(function (card) { card.classList.add('is-visible'); });
-      } else {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-
-        cards.forEach(function (card) { observer.observe(card); });
-      }
-
-      function updateStackEffect() {
-        if (!card1 || !card2) return;
-
-        if (reducedMotion.matches || !desktopStack.matches) {
-          card1.classList.remove('is-stacked');
-          card1.style.transform = '';
-          card1.style.opacity = '';
-          return;
-        }
-
-        var rect1 = card1.getBoundingClientRect();
-        var rect2 = card2.getBoundingClientRect();
-        var overlapRange = Math.max(rect1.height * 0.85, 1);
-        var distance = rect2.top - rect1.top;
-        var progress = Math.min(Math.max(1 - distance / overlapRange, 0), 1);
-
-        if (progress > 0.01) {
-          card1.classList.add('is-stacked');
-          var scale = 1 - progress * 0.04;
-          var opacity = 1 - progress * 0.45;
-          card1.style.transform = 'scale(' + scale.toFixed(4) + ')';
-          card1.style.opacity = opacity.toFixed(
+  </script>
+</body>
+</html>
