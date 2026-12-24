@@ -1,294 +1,390 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- ============================================================
-       SEO + LINK PREVIEWS
-       ============================================================ -->
-  <title>Ridley Crump | Business Information Systems at Oregon State</title>
-  <meta name="description" content="Ridley Crump is studying Business Information Systems at Oregon State University, focused on data analytics, FinTech, and technology consulting.">
-  <meta name="author" content="Ridley Crump">
-  <meta name="theme-color" content="#faf8f5">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Ridley Crump | Business Information Systems at Oregon State">
-  <meta property="og:description" content="Business Information Systems student at Oregon State University focused on data analytics, FinTech, and technology consulting.">
-  <meta property="og:url" content="https://ridleycrump.github.io/">
-  <meta property="og:image" content="https://ridleycrump.github.io/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="canonical" href="https://ridleycrump.github.io/">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ridley Crump",
-    "url": "https://ridleycrump.github.io/",
-    "jobTitle": "Business Information Systems Student",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "Oregon State University"
-    },
-    "sameAs": [
-      "https://www.linkedin.com/in/ridleycrump/",
-      "https://github.com/RidleyCrump"
-    ]
-  }
-  </script>
-
-  <!-- Favicon: inline SVG with the initials "RC" -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d73f09'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3ERC%3C/text%3E%3C/svg%3E">
-
-  <!-- Inter font -->
+  <meta name="theme-color" content="#07131e">
+  <title>Ridley Crump | Business Information Systems</title>
+  <meta name="description" content="Portfolio for Ridley Crump, B.S. in Business Information Systems at Oregon State University. Analytics, FinTech, technology consulting, RadBS YouTube channel, and Cuddle 911.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28,9 28,23 16,30 4,23 4,9' fill='%2307131e' stroke='%235cc8e0' stroke-width='2'/%3E%3Cpath d='M18 7L10 17h5.5L14 25l8-10h-5.5L18 7z' fill='%235cc8e0'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="bolt-intro" id="bolt-intro" aria-hidden="true">
+    <canvas class="bolt-canvas" id="bolt-canvas"></canvas>
+  </div>
 
-  <!-- ============================================================
-       NAVIGATION
-       ============================================================ -->
-  <header class="nav">
-    <div class="container nav__inner">
-      <a class="nav__brand" href="#top" aria-label="Back to top">Ridley Crump</a>
-      <nav class="nav__links" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn--small" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <canvas class="click-fx-canvas" id="click-fx-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Ridley Crump, back to top">
+        <span class="brand-monogram" aria-hidden="true">RC</span>
+        <span class="brand-text">Ridley Crump</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="https://ridleycrump.github.io/resume.pdf" target="_blank" rel="noopener" class="nav-resume">
+          Resume<span class="sr-only"> (opens in new tab)</span>
+        </a>
+        <button type="button" class="fx-btn" data-fx-toggle aria-pressed="true" aria-label="Toggle click effects">
+          FX: ON
+        </button>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="https://ridleycrump.github.io/resume.pdf" target="_blank" rel="noopener" class="mobile-link">
+          Resume<span class="sr-only"> (opens in new tab)</span>
+        </a>
+        <button type="button" class="mobile-action-btn" data-fx-toggle aria-pressed="true">FX: ON</button>
+        <button type="button" class="mobile-action-btn" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-label">Light mode</span>
+        </button>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <aside class="side-rail side-rail-left" aria-label="Social links">
+    <a href="https://github.com/RidleyCrump" target="_blank" rel="noopener" aria-label="GitHub (opens in new tab)">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+      </svg>
+    </a>
+    <a href="https://www.linkedin.com/in/ridleycrump/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+        <rect x="2" y="9" width="4" height="12"></rect>
+        <circle cx="4" cy="4" r="2"></circle>
+      </svg>
+    </a>
+    <span class="rail-line" aria-hidden="true"></span>
+  </aside>
 
-    <!-- ============================================================
-         HERO
-         ============================================================ -->
-    <section class="hero">
-      <div class="container hero__inner">
-        <h1>Ridley Crump</h1>
-        <p class="hero__eyebrow">B.S. in Business Information Systems <span class="sep">|</span> Oregon State University</p>
-        <p class="hero__tagline">I'm interested in the space where business strategy meets technology, and in using data and well built systems to help organizations make better decisions.</p>
-        <div class="hero__actions">
-          <a class="btn" href="#contact">Get in touch</a>
-          <a class="btn btn--ghost" href="resume.pdf" target="_blank" rel="noopener">View Resume</a>
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="hero-waves" aria-hidden="true">
+        <canvas class="wave-canvas" id="wave-canvas"></canvas>
+      </div>
+
+      <div class="container hero-stage">
+        <div class="wordmark-wrap" id="wordmark-wrap">
+          <svg class="signature-stroke" id="signature-stroke" viewBox="0 0 760 320" fill="none" aria-hidden="true">
+            <path d="M120 270 C210 190 360 35 455 30 C515 27 420 190 330 235 C270 265 445 110 560 92 C635 80 515 220 475 292 C465 310 570 210 660 155" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.34"/>
+            <path d="M170 280 C260 205 375 72 442 66 C480 62 402 186 355 218 C320 242 462 128 545 114 C600 105 512 225 490 274" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.58"/>
+          </svg>
+          <h1 class="hero-wordmark" id="hero-wordmark">
+            <span class="wordmark-top">RIDLEY</span>
+            <span class="wordmark-bottom">CRUMP</span>
+          </h1>
+        </div>
+
+        <div class="hero-lower">
+          <div class="hero-statement-col">
+            <p class="hero-eyebrow">Oregon State University · Business Information Systems</p>
+            <p class="hero-statement">
+              BIS student at <em>Oregon State University</em>, building real projects along the way.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="notch-btn">
+                <span class="notch notch-top" aria-hidden="true"></span>
+                Get in touch
+                <span class="notch notch-bottom" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-index" aria-label="Selected projects">
+            <p class="hero-index-label">Selected Work</p>
+            <a href="#projects" class="hero-index-row">
+              <strong>RadBS</strong>
+              <span>100M+ YouTube views</span>
+            </a>
+            <a href="#projects" class="hero-index-row">
+              <strong>Cuddle 911</strong>
+              <span>$1,000 county grant</span>
+            </a>
+            <a href="#about" class="hero-index-row">
+              <strong>Business Analytics Club</strong>
+              <span>Leadership intern</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         ABOUT
-         ============================================================ -->
-    <section id="about" class="section">
+    <section class="section" id="about">
       <div class="container">
-        <h2 class="section__title">About</h2>
+        <h2 class="section-title">About Me<span class="accent-dot">.</span></h2>
 
-        <div class="about__intro">
-          <p>I'm studying Business Information Systems at Oregon State University. I chose BIS because I like understanding how an organization works and then finding the right technology to make it work better.</p>
-          <p>Right now I'm building my foundation in analytics and systems thinking while getting involved on campus. I'm looking for internships and conversations with people working in FinTech, data, and technology consulting.</p>
+        <div class="about-layout">
+          <figure class="portrait-wrap">
+            <div class="portrait-frame">
+              <img src="profile.jpg" alt="Ridley Crump smiling in a suit and blue tie" width="480" height="640">
+            </div>
+            <figcaption class="portrait-caption">Temporary photo · Oregon State</figcaption>
+          </figure>
+
+          <div class="about-copy">
+            <p>
+              I am currently studying Business Information Systems at Oregon State University. I chose BIS because I like understanding how an organization works and then finding the right technology to make it work better.
+            </p>
+            <p>
+              Right now I'm building my foundation in analytics and systems thinking while getting involved on campus. I'm looking for internships and conversations with people working in FinTech, data, and technology consulting.
+            </p>
+            <p>
+              Outside of school, hit me up on Discord at <button type="button" class="inline-copy" data-copy-discord>radical6879</button> if you want to play any games!
+            </p>
+
+            <dl class="about-facts">
+              <div>
+                <dt>University</dt>
+                <dd>Oregon State University, B.S. in Business Information Systems</dd>
+              </div>
+              <div>
+                <dt>Academic interests</dt>
+                <dd>Data analytics, systems thinking, and how technology solves real business problems.</dd>
+              </div>
+              <div>
+                <dt>Career goals</dt>
+                <dd>Early career roles at the intersection of FinTech and technology consulting.</dd>
+              </div>
+              <div>
+                <dt>Clubs &amp; involvement</dt>
+                <dd>Leadership Intern, Business Analytics Club at Oregon State University.</dd>
+              </div>
+            </dl>
+          </div>
         </div>
 
-        <div class="about__grid">
-          <div class="card about-card">
-            <h3>Academic interests</h3>
-            <p>Data analytics, systems thinking, and how technology solves real business problems.</p>
-          </div>
-          <div class="card about-card">
-            <h3>Career goals</h3>
-            <p>Early career roles at the intersection of FinTech and technology consulting, focusing on business analysis, data, and systems.</p>
-          </div>
-          <div class="card about-card">
-            <h3>Clubs &amp; involvement</h3>
-            <p>Leadership Intern, Business Analytics Club at Oregon State University.</p>
-          </div>
+        <div class="skills-block">
+          <h3 class="skills-title">Skills</h3>
+          <p class="skills-lead">Tools and focus areas I use for analytics, data, and systems work.</p>
+          <ul class="skill-chips">
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3c-2.5 0-4 1-4 3v2h5v1H7c-2.2 0-4 1.5-4 4s1.8 4 4 4h1v-2c0-2 1.5-3.5 3.5-3.5H15c1.7 0 3-1.3 3-3V6c0-2-1.5-3-4-3h-2z"></path>
+                <circle cx="10" cy="6" r="0.8" fill="currentColor"></circle>
+                <path d="M12 21c2.5 0 4-1 4-3v-2h-5v-1h6c2.2 0 4-1.5 4-4s-1.8-4-4-4h-1v2c0 2-1.5 3.5-3.5 3.5H9c-1.7 0-3 1.3-3 3V18c0 2 1.5 3 4 3h2z"></path>
+                <circle cx="14" cy="18" r="0.8" fill="currentColor"></circle>
+              </svg>
+              <span>Python</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+                <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+              </svg>
+              <span>SQL</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+                <line x1="12" y1="20" x2="12" y2="8"></line>
+                <line x1="18" y1="20" x2="18" y2="4"></line>
+              </svg>
+              <span>Data Analytics</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                <polyline points="16 7 22 7 22 13"></polyline>
+              </svg>
+              <span>Retention Analysis</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="3" y1="15" x2="21" y2="15"></line>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+              </svg>
+              <span>Spreadsheets</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="5" r="2.5"></circle>
+                <circle cx="5" cy="18" r="2.5"></circle>
+                <circle cx="19" cy="18" r="2.5"></circle>
+                <line x1="10.7" y1="7.2" x2="6.3" y2="15.8"></line>
+                <line x1="13.3" y1="7.2" x2="17.7" y2="15.8"></line>
+                <line x1="7.5" y1="18" x2="16.5" y2="18"></line>
+              </svg>
+              <span>Systems Thinking</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>Content Strategy</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span>FinTech</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         PROJECTS
-         ============================================================ -->
-    <section id="projects" class="section">
+    <section class="section" id="projects">
       <div class="container">
-        <h2 class="section__title">Projects</h2>
+        <div class="section-head">
+          <h2 class="section-title">My Projects<span class="accent-dot">.</span></h2>
+          <p class="section-sub">Verified results across digital media analytics and community operations.</p>
+        </div>
 
         <div class="projects-grid">
-          <!-- Card 1: YouTube Channel -->
           <article class="project-card">
-            <div class="project-card__top">
-              <div class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            <button type="button" class="project-preview project-preview-radbs" data-open-project="youtube" aria-label="Open RadBS project details">
+              <span class="yt-badge" aria-hidden="true">
+                <svg viewBox="0 0 28 20" width="60" height="42" fill="none">
+                  <rect width="28" height="20" rx="5" fill="#ff0000"/>
+                  <polygon points="11.5,5.5 19,10 11.5,14.5" fill="#ffffff"/>
                 </svg>
+              </span>
+              <span class="preview-headline">100M+ views</span>
+              <span class="preview-substat">35K+ subscribers</span>
+              <span class="preview-handle">@RadBS &middot; YouTube Shorts</span>
+            </button>
+            <div class="project-bar">
+              <span class="project-name">RadBS</span>
+              <div class="project-icons">
+                <a href="https://www.youtube.com/@RadBS" target="_blank" rel="noopener" class="icon-link" aria-label="Visit RadBS on YouTube (opens in new tab)">
+                  <svg viewBox="0 0 28 20" width="24" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="25" height="17" rx="4.5"></rect>
+                    <polygon points="11.5,6.2 18.5,10 11.5,13.8" fill="currentColor" stroke="none"></polygon>
+                  </svg>
+                </a>
+                <button type="button" class="icon-link" data-open-project="youtube" aria-label="Read RadBS details">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <line x1="12" y1="11" x2="12" y2="16"></line>
+                    <circle cx="12" cy="8" r="0.5" fill="currentColor"></circle>
+                  </svg>
+                </button>
               </div>
-              <span class="project-card__badge">YouTube Partner Program</span>
             </div>
-
-            <h3>YouTube Channel</h3>
-            <p class="project-card__desc">Built and scaled a short-form gaming channel into the YouTube Partner Program using YouTube Studio analytics, retention curves, and competitor benchmarking to guide content strategy.</p>
-
-            <div class="project-stats">
-              <div class="stat-box">
-                <span class="stat-box__value">35K+</span>
-                <span class="stat-box__label">Subscribers</span>
-                <span class="stat-box__sub">Organic reach</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-box__value">100M+</span>
-                <span class="stat-box__label">Total Views</span>
-                <span class="stat-box__sub">Lifetime views</span>
-              </div>
-            </div>
-
-            <ul class="tags project-card__tags">
-              <li>Data Analytics</li>
-              <li>Retention Analysis</li>
-              <li>Content Strategy</li>
-            </ul>
           </article>
 
-          <!-- Card 2: Cuddle 911 -->
           <article class="project-card">
-            <div class="project-card__top">
-              <div class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
+            <button type="button" class="project-preview project-preview-cuddle" data-open-project="cuddle" aria-label="Open Cuddle 911 project details">
+              <span class="cuddle-headline">500+ comfort kits for kids</span>
+              <span class="cuddle-substat">$1,000 county grant</span>
+              <span class="cuddle-handle">Nonprofit &middot; Redmond, WA</span>
+            </button>
+            <div class="project-bar">
+              <span class="project-name">Cuddle 911</span>
+              <div class="project-icons">
+                <a href="https://www.instagram.com/cuddle.911/" target="_blank" rel="noopener" class="icon-link" aria-label="Visit Cuddle 911 on Instagram (opens in new tab)">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+                  </svg>
+                </a>
+                <button type="button" class="icon-link" data-open-project="cuddle" aria-label="Read Cuddle 911 details">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <line x1="12" y1="11" x2="12" y2="16"></line>
+                    <circle cx="12" cy="8" r="0.5" fill="currentColor"></circle>
+                  </svg>
+                </button>
               </div>
-              <span class="project-card__badge">Co-Founder, Nonprofit</span>
             </div>
-
-            <h3>Cuddle 911</h3>
-            <p class="project-card__desc">Co-founded a grant-funded nonprofit providing care packages to children in crisis. Co-wrote a King County grant, managed supply funds, and partnered with the Redmond Police Department on distribution.</p>
-
-            <div class="project-stats">
-              <div class="stat-box">
-                <span class="stat-box__value">$1,000</span>
-                <span class="stat-box__label">County Grant</span>
-                <span class="stat-box__sub">Secured &amp; managed</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-box__value">100+</span>
-                <span class="stat-box__label">Care Packages</span>
-                <span class="stat-box__sub">Distributed locally</span>
-              </div>
-            </div>
-
-            <ul class="tags project-card__tags">
-              <li>Nonprofit Leadership</li>
-              <li>Grant Writing</li>
-              <li>Operations</li>
-            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         CONTACT
-         ============================================================ -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="contact-card">
-          <h2 class="section__title">Contact</h2>
-          <p class="section__lead">Whether you're a recruiter, a fellow student, or just want to connect, I'd love to hear from you.</p>
-
-          <div class="contact">
-            <a class="btn btn--outline" href="https://www.linkedin.com/in/ridleycrump/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-              LinkedIn
-            </a>
-
-            <a class="btn btn--outline" href="https://github.com/RidleyCrump" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
-              GitHub
-            </a>
-
-            <button class="btn" type="button" id="copy-email">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
-              <span id="copy-email-label">Copy email</span>
-            </button>
-          </div>
-          <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+    <section class="section contact-section" id="contact">
+      <div class="container contact-inner">
+        <p class="contact-kicker">Contact</p>
+        <h2 class="section-title">Get In Touch<span class="accent-dot">.</span></h2>
+        <p class="contact-lead">
+          Open to internships and conversations with recruiters, fellow students, and anyone working in data or tech.
+        </p>
+        <div class="contact-row-actions">
+          <a href="https://www.linkedin.com/in/ridleycrump/" target="_blank" rel="noopener" class="contact-pill">
+            LinkedIn<span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <button type="button" class="contact-pill" data-copy-email>
+            Copy email
+          </button>
+          <a href="https://github.com/RidleyCrump" target="_blank" rel="noopener" class="contact-pill">
+            GitHub<span class="sr-only"> (opens in new tab)</span>
+          </a>
+          <a href="resume.html" class="contact-pill">
+            Resume
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">&copy; 2026 Ridley Crump</div>
+    <div class="container footer-inner">
+      <span>Ridley Crump · 2026</span>
+      <button type="button" class="footer-btn" id="replay-intro">Replay intro</button>
+    </div>
   </footer>
 
-  <!-- Floating Back to Top Button -->
-  <button class="back-to-top" type="button" id="back-to-top" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M18 15l-6-6-6 6"/>
-    </svg>
-  </button>
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="project-kicker" id="project-modal-kicker">Category</p>
+          <h3 id="project-modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="project-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="text-action" data-close-modal>Close</button>
+        <a href="#contact" class="text-action text-action-accent" data-close-modal>Get in touch</a>
+      </div>
+    </div>
+  </div>
 
-  <script>
-    // Copy Email button with spam-safe address assembly
-    (function () {
-      var user = 'crumpridley13';
-      var domain = 'gmail.com';
-      var btn = document.getElementById('copy-email');
-      var label = document.getElementById('copy-email-label');
-      var status = document.getElementById('copy-status');
-      var timer;
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-      function done(msg) {
-        label.textContent = msg;
-        status.textContent = msg;
-        clearTimeout(timer);
-        timer = setTimeout(function () { label.textContent = 'Copy email'; }, 2000);
-      }
-
-      btn.addEventListener('click', function () {
-        var email = user + '@' + domain;
-        var t = document.createElement('textarea');
-        t.value = email;
-        t.setAttribute('readonly', '');
-        t.style.position = 'absolute';
-        t.style.left = '-9999px';
-        document.body.appendChild(t);
-        t.select();
-        try {
-          document.execCommand('copy');
-          done('Copied!');
-        } catch (e) {
-          done(email);
-        }
-        document.body.removeChild(t);
-      });
-    })();
-
-    // Fade-in Back to Top button on scroll
-    (function () {
-      var topBtn = document.getElementById('back-to-top');
-
-      function toggleBackToTop() {
-        if (window.scrollY > 300) {
-          topBtn.classList.add('is-visible');
-        } else {
-          topBtn.classList.remove('is-visible');
-        }
-      }
-
-      window.addEventListener('scroll', toggleBackToTop, { passive: true });
-      toggleBackToTop();
-
-      topBtn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    })();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
