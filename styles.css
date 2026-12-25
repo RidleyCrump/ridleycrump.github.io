@@ -1,5 +1,4 @@
-:root,
-:root[data-theme="dark"] {
+:root {
   --bg: #07131e;
   --surface: #0d1c2b;
   --surface-hover: #122436;
@@ -11,29 +10,11 @@
   --control-border: #637b92;
   --header-bg: rgba(7, 19, 30, 0.9);
   --skip-ink: #07131e;
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --bg: #e7eef2;
-  --surface: #dce4e9;
-  --surface-hover: #d2dce3;
-  --ink: #062942;
-  --muted: #3f5568;
-  --accent: #1d4ed8;
-  --accent-strong: #1e40af;
-  --border: #b8c6d1;
-  --control-border: #53687a;
-  --header-bg: rgba(231, 238, 242, 0.92);
-  --skip-ink: #ffffff;
-  color-scheme: light;
-}
-
-:root {
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Fira Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --nav-height: 76px;
+  color-scheme: dark;
 }
 
 *,
@@ -244,9 +225,10 @@ body.intro-ready .hero-stage {
 }
 
 .brand-text {
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
@@ -299,29 +281,6 @@ body.intro-ready .hero-stage {
 .fx-btn[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent);
-}
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--ink);
-  border-radius: 2px;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.theme-toggle:hover {
-  color: var(--accent);
-  border-color: var(--control-border);
-}
-
-:root[data-theme="dark"] .icon-moon,
-:root[data-theme="light"] .icon-sun {
-  display: none;
 }
 
 .nav-toggle {
@@ -489,7 +448,8 @@ body.intro-ready .hero-stage {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(760px, 100%);
+  width: min(980px, 118%);
+  max-width: none;
   height: auto;
   transform: translate(-50%, -50%);
   color: var(--accent);
@@ -1222,6 +1182,35 @@ body.intro-ready .hero-stage {
 
 .modal-body li + li {
   margin-top: 6px;
+}
+
+.modal-feature-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.modal-feature-link:hover {
+  border-color: var(--accent);
+}
+
+.modal-feature-meta {
+  font-size: 0.86rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.modal-feature-action {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
 }
 
 .modal-footer {
