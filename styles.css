@@ -448,8 +448,7 @@ body.intro-ready .hero-stage {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(980px, 118%);
-  max-width: none;
+  width: min(760px, 100%);
   height: auto;
   transform: translate(-50%, -50%);
   color: var(--accent);
