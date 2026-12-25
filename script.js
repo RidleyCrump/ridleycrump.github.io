@@ -23,17 +23,22 @@
       kicker: "Co-Founder, Nonprofit",
       title: "Cuddle 911",
       metrics: [
-        { value: "$1,000", label: "King County grant secured" },
-        { value: "500+", label: "Comfort kits for kids" }
+        { value: "500+", label: "Comfort kits for kids" },
+        { value: "Redmond PD", label: "Distribution partner" }
       ],
       overview:
         "Co-founded a grant-funded nonprofit providing comfort kits for kids in crisis. Co-wrote a King County grant, managed supply funds, and partnered with the Redmond Police Department on distribution.",
       highlights: [
-        "Co-wrote the grant proposal and secured $1,000 in King County funding.",
+        "Co-wrote the grant proposal and secured King County funding.",
         "Managed supply budgeting, line-item spending, and sourcing for comfort kits.",
         "Coordinated assembly and distribution of 500+ comfort kits for kids with the Redmond Police Department.",
         "Instagram: instagram.com/cuddle.911/"
-      ]
+      ],
+      featureLink: {
+        label: "Featured by Redmond Police Department (@redmondwapolice)",
+        action: "View post on Instagram",
+        url: "https://www.instagram.com/p/DU_MFU5FfhZ/"
+      }
     }
   };
 
@@ -65,8 +70,7 @@
     [[5.26, 0.5], [5.26, 1]]
   ];
 
-  const getIntroColor = () =>
-    document.documentElement.getAttribute("data-theme") === "light" ? "#1d4ed8" : "#5cc8e0";
+  const getIntroColor = () => "#5cc8e0";
 
   const drawJaggedSegment = (ctx, x1, y1, x2, y2, jitter, seed) => {
     const dx = x2 - x1;
@@ -119,8 +123,7 @@
     const startX = (w - totalW) / 2;
     const startY = (h - letterH) / 2;
     const accent = getIntroColor();
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const crispInk = isLight ? "#062942" : "#ffffff";
+    const crispInk = "#ffffff";
 
     const duration = 1650;
     const startTime = performance.now();
@@ -209,9 +212,7 @@
       // Quick crisp strike flash as the full name locks in
       if (t >= 0.7 && t < 0.8) {
         const fAlpha = 0.14 * (1 - (t - 0.7) / 0.1);
-        boltCtx.fillStyle = isLight
-          ? `rgba(29, 78, 216, ${fAlpha.toFixed(3)})`
-          : `rgba(92, 200, 224, ${fAlpha.toFixed(3)})`;
+        boltCtx.fillStyle = `rgba(92, 200, 224, ${fAlpha.toFixed(3)})`;
         boltCtx.fillRect(0, 0, w, h);
       }
 
@@ -237,43 +238,6 @@
       playIntro();
     });
   }
-
-  // Dark / Light theme toggle
-  const themeButtons = Array.from(document.querySelectorAll("[data-theme-toggle]"));
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  const getTheme = () => document.documentElement.getAttribute("data-theme") || "dark";
-
-  const applyTheme = (theme) => {
-    const next = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    if (themeMeta) {
-      themeMeta.setAttribute("content", next === "light" ? "#e7eef2" : "#07131e");
-    }
-    themeButtons.forEach((btn) => {
-      const isLight = next === "light";
-      btn.setAttribute("aria-pressed", String(isLight));
-      btn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-      const label = btn.querySelector(".theme-label");
-      if (label) label.textContent = isLight ? "Dark mode" : "Light mode";
-    });
-    try {
-      localStorage.setItem("portfolio-theme", next);
-    } catch {}
-  };
-
-  let initialTheme = "dark";
-  try {
-    const saved = localStorage.getItem("portfolio-theme");
-    if (saved === "light" || saved === "dark") initialTheme = saved;
-  } catch {}
-  applyTheme(initialTheme);
-
-  themeButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      applyTheme(getTheme() === "light" ? "dark" : "light");
-    });
-  });
 
   // Crisp flat click ripples and spark ticks (no blur/glow)
   const fxCanvas = document.getElementById("click-fx-canvas");
@@ -309,7 +273,7 @@
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas);
 
-  const getFxColor = () => (getTheme() === "light" ? "#1d4ed8" : "#5cc8e0");
+  const getFxColor = () => "#5cc8e0";
 
   const stepFx = () => {
     if (!fxCtx) return;
@@ -517,8 +481,7 @@
 
     const drawWaves = () => {
       waveCtx.clearRect(0, 0, w, h);
-      const isLight = getTheme() === "light";
-      const strokeBase = isLight ? "29, 78, 216" : "92, 200, 224";
+      const strokeBase = "92, 200, 224";
 
       px += (targetPx - px) * 0.12;
       py += (targetPy - py) * 0.12;
@@ -534,36 +497,36 @@
 
       const lineCount = 7;
       const centerBase = h * 0.42;
-      const spacing = Math.max(24, Math.min(38, h * 0.056));
-      const step = 34;
+      const spacing = Math.max(24, Math.min(36, h * 0.054));
+      const step = 30;
 
       const hash = (a, b) => {
         const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
         return s - Math.floor(s);
       };
 
-      const flickerStep = Math.floor(phase * 14);
+      const flickerStep = Math.floor(phase * 6);
       const forkSegments = [];
 
       for (let i = 0; i < lineCount; i += 1) {
         const offset = (i - (lineCount - 1) / 2) * spacing;
         const distFromMid = Math.abs(i - (lineCount - 1) / 2) / ((lineCount - 1) / 2);
-        const alpha = (isLight ? 0.24 : 0.26) * (1 - distFromMid * 0.45);
+        const alpha = 0.28 * (1 - distFromMid * 0.45);
 
         waveCtx.beginPath();
         waveCtx.strokeStyle = `rgba(${strokeBase}, ${alpha.toFixed(3)})`;
-        waveCtx.lineWidth = i === 3 ? 1.4 : 1;
+        waveCtx.lineWidth = i === 3 ? 1.45 : 1;
 
         let prevX = -step;
         let prevY = centerBase + offset;
 
         for (let x = -step; x <= w + step; x += step) {
-          const jitter = (hash(x * 0.13 + i * 7.3, flickerStep * 0.17) - 0.5) * 18;
+          const jitter = (hash(x * 0.13 + i * 7.3, flickerStep * 0.12) - 0.5) * 14;
           let y =
             centerBase +
             offset +
             jitter +
-            Math.sin(x * 0.005 + phase * 1.4 + i) * 10;
+            Math.sin(x * 0.005 + phase * 1.1 + i * 0.8) * 12;
 
           if (targetPx > -500) {
             const dx = x - px;
@@ -572,10 +535,10 @@
             const radius = 250;
             if (dist < radius) {
               const force = Math.pow(1 - dist / radius, 1.8);
-              const snap = (hash(x + flickerStep, i * 19) - 0.5) * 28 * force;
+              const snap = (hash(x + flickerStep, i * 19) - 0.5) * 20 * force;
               y += (py - y) * force * 0.34 + snap;
-              if (force > 0.36 && hash(x * 3.1, flickerStep + i) > 0.86) {
-                forkSegments.push([prevX, prevY, px + (hash(i, flickerStep) - 0.5) * 26, py + (hash(flickerStep, i) - 0.5) * 26, force]);
+              if (force > 0.38 && hash(x * 3.1, flickerStep + i) > 0.88) {
+                forkSegments.push([prevX, prevY, px + (hash(i, flickerStep) - 0.5) * 22, py + (hash(flickerStep, i) - 0.5) * 22, force]);
               }
             }
           }
@@ -594,11 +557,11 @@
       if (forkSegments.length > 0) {
         for (let k = 0; k < Math.min(forkSegments.length, 4); k += 1) {
           const [x1, y1, x2, y2, force] = forkSegments[k];
-          const midX = (x1 + x2) / 2 + (hash(k + flickerStep, 3) - 0.5) * 26;
-          const midY = (y1 + y2) / 2 + (hash(3, k + flickerStep) - 0.5) * 26;
+          const midX = (x1 + x2) / 2 + (hash(k + flickerStep, 3) - 0.5) * 22;
+          const midY = (y1 + y2) / 2 + (hash(3, k + flickerStep) - 0.5) * 22;
           waveCtx.beginPath();
-          waveCtx.strokeStyle = `rgba(${strokeBase}, ${(0.35 + force * 0.45).toFixed(3)})`;
-          waveCtx.lineWidth = 1.2;
+          waveCtx.strokeStyle = `rgba(${strokeBase}, ${(0.36 + force * 0.44).toFixed(3)})`;
+          waveCtx.lineWidth = 1.25;
           waveCtx.moveTo(x1, y1);
           waveCtx.lineTo(midX, midY);
           waveCtx.lineTo(x2, y2);
@@ -607,7 +570,7 @@
       }
 
       if (!prefersReducedMotion && waveActive) {
-        phase += 0.014;
+        phase += 0.012;
         requestAnimationFrame(drawWaves);
       }
     };
@@ -723,6 +686,14 @@
       lastFocused = document.activeElement;
       modalKicker.textContent = data.kicker;
       modalTitle.textContent = data.title;
+      const featureHtml = data.featureLink
+        ? `
+        <a href="${data.featureLink.url}" target="_blank" rel="noopener" class="modal-feature-link">
+          <span class="modal-feature-meta">${data.featureLink.label}</span>
+          <span class="modal-feature-action">${data.featureLink.action} &rarr;</span>
+        </a>`
+        : "";
+
       modalBody.innerHTML = `
         <div class="modal-metrics">
           ${data.metrics
@@ -738,6 +709,7 @@
         <p>${data.overview}</p>
         <h4>Highlights</h4>
         <ul>${data.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
+        ${featureHtml}
       `;
       projectModal.hidden = false;
       activeModal = projectModal;
